@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>25772781+nvaert1986@users.noreply.github.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Userspace tools of linux-refs for Microsoft ReFS 3.x volumes (Windows Server
+		2019 to 2025, Dev Drives): refs-info, refs-ls, refs-cat and refs-extract,
+		with their manual pages. They read a device or image file directly and
+		never write. No FUSE and no kernel module needed.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>
+		<remote-id type="github">nvaert1986/linux-refs</remote-id>
+	</upstream>
+</pkgmetadata>

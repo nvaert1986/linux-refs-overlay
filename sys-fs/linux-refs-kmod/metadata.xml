@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>25772781+nvaert1986@users.noreply.github.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		The refs.ko kernel module from linux-refs: mounts Microsoft ReFS 3.x
+		volumes read-only with "mount -t refs". Built from source with
+		linux-mod-r1 (signed when the kernel module signing is set up); needs
+		Linux 6.18 or later.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>
+		<remote-id type="github">nvaert1986/linux-refs</remote-id>
+	</upstream>
+</pkgmetadata>

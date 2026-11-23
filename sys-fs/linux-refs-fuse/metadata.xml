@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>25772781+nvaert1986@users.noreply.github.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		refs-fuse from linux-refs: mounts a Microsoft ReFS 3.x volume read-only
+		through FUSE (libfuse 3.10 or later), without a kernel module.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>
+		<remote-id type="github">nvaert1986/linux-refs</remote-id>
+	</upstream>
+</pkgmetadata>
