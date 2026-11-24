@@ -19,9 +19,9 @@ linux-refs-overlay/
 ├── metadata/layout.conf
 ├── profiles/{repo_name,categories}
 └── sys-fs/
-    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,metadata.xml,Manifest}
-    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,metadata.xml,Manifest}
+    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,metadata.xml,Manifest}
 ```
 
 ## Installing the overlay (as root)
