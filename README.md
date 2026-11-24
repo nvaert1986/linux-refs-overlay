@@ -1,13 +1,13 @@
 # linux-refs-overlay
 
 A Portage overlay for [linux-refs](https://github.com/nvaert1986/linux-refs), a read-only Microsoft ReFS 3.x
-file system driver for Linux. The upstream repository is still private until its release; the ebuilds already use
-the normal public tag-tarball URL, so they fetch once the repository is public.
+file system driver for Linux. The upstream repository is still private; the ebuilds use the normal public
+tag-tarball URL, so they fetch once it is published.
 
 | Package | Source | Installs | Notes |
 |---|---|---|---|
-| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Needs only glibc; no FUSE |
-| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later) |
+| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Optional `lz4` and `zstd` USE flags (default on); no FUSE |
+| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `lz4` and `zstd` USE flags (default on) |
 | `sys-fs/linux-refs-kmod` | Same tarball | Kernel module `refs.ko` | Built with `linux-mod-r1`; needs Linux 6.18 or later |
 
 The three packages install no common files, so any combination works.
@@ -19,9 +19,9 @@ linux-refs-overlay/
 ├── metadata/layout.conf
 ├── profiles/{repo_name,categories}
 └── sys-fs/
-    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,metadata.xml,Manifest}
-    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,metadata.xml,Manifest}
+    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,metadata.xml,Manifest}
 ```
 
 ## Installing the overlay (as root)
@@ -62,13 +62,18 @@ Pick only the ones you need. The kernel module needs the configured sources of t
 ## Runtime notes
 
 * **Tools:** `refs-info`, `refs-ls`, `refs-cat` and `refs-extract` read a device or image file directly and never
-  write. They link only against glibc.
-* **FUSE:** `refs-fuse` links `libfuse3` (`sys-fs/fuse:3`, upstream wants 3.10 or later) and mounts read-only.
+  write. With the default `lz4` and `zstd` USE flags they also link
+  `liblz4` and `libzstd`, which decompress compressed ReFS data; without a flag, files compressed with that codec
+  cannot be read. The flags also switch the codec off in the build, so an installed library is never picked up
+  behind Portage's back.
+* **FUSE:** `refs-fuse` links `libfuse3` (`sys-fs/fuse:3`, upstream wants 3.10 or later) and mounts read-only. It
+  has the same `lz4` and `zstd` USE flags as the tools.
 * **Kernel module:** `mount -t refs /dev/DEVICE /mnt` loads `refs.ko` on demand; to load it at every boot,
   `echo refs > /etc/modules-load.d/refs.conf`. With `USE=modules-sign` the module is signed during the build, so
   kernels that enforce module signatures load it.
-* **Kernel options:** `CONFIG_MODULES`, `CONFIG_BLOCK`, `CONFIG_CRC32` and `CONFIG_CRC64` (from `fs/refs/Kconfig`:
-  `REFS_FS` depends on `BLOCK` and selects `CRC32` and `CRC64`).
+* **Kernel options:** `CONFIG_MODULES`, `CONFIG_BLOCK`, `CONFIG_CRC32`, `CONFIG_CRC64`,
+  `CONFIG_LZ4_DECOMPRESS` and `CONFIG_ZSTD_DECOMPRESS` (from `fs/refs/Kconfig`: `REFS_FS` depends on `BLOCK` and
+  selects the other four; the module needs the kernel's own decompressors from 1.1.0 on).
 * **`-Werror`:** upstream builds with `-Werror`; the ebuilds remove it from the userspace Makefile, because newer
   compilers and LTO raise warnings that are not real defects. The kernel build already runs without it.
 
@@ -95,5 +100,6 @@ done
 ```
 
 Re-check on every bump: the minimum kernel in upstream's `INSTALL.md`, `fs/refs/Kconfig`, the libfuse minimum in
-the Makefile (`pkg-config --atleast-version`), whether `-Werror` is still the only warning option in
+the Makefile (`pkg-config --atleast-version`), the optional codecs (`LZ4_OK`/`ZSTD_OK` and `REFS_NO_LZ4`/`REFS_NO_ZSTD`
+in `userspace/Makefile`, tied to the `lz4`/`zstd` USE flags), whether `-Werror` is still the only warning option in
 `userspace/Makefile` (the ebuilds remove it with `sed`) and that `make install` still installs exactly the five tools.
