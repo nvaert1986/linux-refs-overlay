@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>25772781+nvaert1986@users.noreply.github.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		The tools of linux-storage-spaces: read Microsoft Storage Spaces pools
+		(Windows Server 2016 to 2025, Windows 10 and 11; simple, mirror and
+		parity) read-only. sspaces-info lists pools, sspaces-export serves a
+		virtual disk over nbd, sspaces-check checks a pool, sspaces-setup maps
+		a virtual disk through the dm-sspaces kernel target.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nvaert1986/linux-storage-spaces/issues</bugs-to>
+		<remote-id type="github">nvaert1986/linux-storage-spaces</remote-id>
+	</upstream>
+</pkgmetadata>

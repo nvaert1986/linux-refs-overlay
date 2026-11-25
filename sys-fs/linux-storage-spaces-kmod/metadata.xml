@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>25772781+nvaert1986@users.noreply.github.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		The dm-sspaces.ko kernel module from linux-storage-spaces: a read-only
+		device-mapper target that maps a Microsoft Storage Spaces virtual disk
+		as /dev/mapper/NAME (set up with sspaces-setup). Built from source with
+		linux-mod-r1 (signed when the kernel module signing is set up); needs
+		Linux 6.18 or later.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nvaert1986/linux-storage-spaces/issues</bugs-to>
+		<remote-id type="github">nvaert1986/linux-storage-spaces</remote-id>
+	</upstream>
+</pkgmetadata>
