@@ -6,8 +6,8 @@ tag-tarball URL, so they fetch once it is published.
 
 | Package | Source | Installs | Notes |
 |---|---|---|---|
-| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Optional `lz4` and `zstd` USE flags (default on); no FUSE |
-| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `lz4` and `zstd` USE flags (default on) |
+| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Optional `efs` (EFS decryption with your own key, needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on); no FUSE |
+| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `efs` (needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on) |
 | `sys-fs/linux-refs-kmod` | Same tarball | Kernel module `refs.ko` | Built with `linux-mod-r1`; needs Linux 6.18 or later |
 
 The three packages install no common files, so any combination works.
@@ -19,9 +19,9 @@ linux-refs-overlay/
 ├── metadata/layout.conf
 ├── profiles/{repo_name,categories}
 └── sys-fs/
-    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,metadata.xml,Manifest}
-    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,metadata.xml,Manifest}
+    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,metadata.xml,Manifest}
 ```
 
 ## Installing the overlay (as root)

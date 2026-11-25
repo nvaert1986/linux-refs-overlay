@@ -8,6 +8,11 @@
 		refs-fuse from linux-refs: mounts a Microsoft ReFS 3.x volume read-only
 		through FUSE (libfuse 3.10 or later), without a kernel module.
 	</longdescription>
+	<use>
+		<flag name="efs">Decrypt EFS-encrypted files with the user's own key
+			(a PKCS#12 file given with --pfx or -o pfx=), through
+			<pkg>dev-libs/openssl</pkg></flag>
+	</use>
 	<upstream>
 		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>
 		<remote-id type="github">nvaert1986/linux-refs</remote-id>
