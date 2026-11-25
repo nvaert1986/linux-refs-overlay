@@ -24,7 +24,7 @@ IUSE="+efs +lz4 +zstd"
 # so a disabled USE flag also passes REFS_NO_LZ4/REFS_NO_ZSTD; see
 # sys-fs/linux-refs-tools.
 # EFS decryption with the user's own key (--pfx, -o pfx=; new in 1.3)
-# needs OpenSSL's libcrypto (libcrypto.so.3 in DT_NEEDED with USE=efs); the
+# needs OpenSSL's libcrypto (libcrypto.so.3, or .so.4 with OpenSSL 4, in DT_NEEDED with USE=efs); the
 # Makefile finds it through pkg-config, so USE=-efs passes REFS_NO_EFS.
 DEPEND="
 	>=sys-fs/fuse-3.10:3=
