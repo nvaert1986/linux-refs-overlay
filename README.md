@@ -1,7 +1,8 @@
 # linux-refs-overlay
 
-A Portage overlay for [linux-refs](https://github.com/nvaert1986/linux-refs), a read-only Microsoft ReFS 3.x
-file system driver for Linux. The upstream repository is still private; the ebuilds use the normal public
+A Portage overlay for [linux-refs](https://github.com/nvaert1986/linux-refs), a read-only Microsoft ReFS
+file system driver for Linux, and [linux-storage-spaces](https://github.com/nvaert1986/linux-storage-spaces), which reads Microsoft
+Storage Spaces pools. The upstream repositories are still private; the ebuilds use the normal public
 tag-tarball URL, so they fetch once it is published.
 
 | Package | Source | Installs | Notes |
@@ -9,8 +10,10 @@ tag-tarball URL, so they fetch once it is published.
 | `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Optional `efs` (EFS decryption with your own key, needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on); no FUSE |
 | `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `efs` (needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on) |
 | `sys-fs/linux-refs-kmod` | Same tarball | Kernel module `refs.ko` | Built with `linux-mod-r1`; needs Linux 6.18 or later |
+| `sys-fs/linux-storage-spaces-tools` | [linux-storage-spaces](https://github.com/nvaert1986/linux-storage-spaces) release tag tarball | `sspaces-info`, `sspaces-export`, `sspaces-check`, `sspaces-setup` and their man pages | Reads Microsoft Storage Spaces pools read-only (ReFS on Storage Spaces, linux-refs 1.4); `sspaces-export` serves a virtual disk over nbd (`sys-block/nbd` for `nbd-client`) |
+| `sys-fs/linux-storage-spaces-kmod` | Same tarball | Kernel module `dm-sspaces.ko` | Read-only device-mapper target for `sspaces-setup`; built with `linux-mod-r1`; needs Linux 6.18 or later with device-mapper |
 
-The three packages install no common files, so any combination works.
+The packages install no common files, so any combination works.
 
 ## Layout
 
@@ -19,9 +22,11 @@ linux-refs-overlay/
 ├── metadata/layout.conf
 ├── profiles/{repo_name,categories}
 └── sys-fs/
-    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,metadata.xml,Manifest}
-    └── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,linux-refs-tools-1.4.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,linux-refs-fuse-1.4.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,linux-refs-kmod-1.4.0.ebuild,metadata.xml,Manifest}
+    ├── linux-storage-spaces-tools/{linux-storage-spaces-tools-1.0.0.ebuild,metadata.xml,Manifest}
+    └── linux-storage-spaces-kmod/{linux-storage-spaces-kmod-1.0.0.ebuild,metadata.xml,Manifest}
 ```
 
 ## Installing the overlay (as root)
