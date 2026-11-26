@@ -7,8 +7,8 @@ tag-tarball URL, so they fetch once it is published.
 
 | Package | Source | Installs | Notes |
 |---|---|---|---|
-| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract` and their man pages | Optional `efs` (EFS decryption with your own key, needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on); no FUSE |
-| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `efs` (needs `dev-libs/openssl`), `lz4` and `zstd` USE flags (default on) |
+| `sys-fs/linux-refs-tools` | Release tag tarball, built from source | `refs-info`, `refs-ls`, `refs-cat`, `refs-extract`, `refs-recover`, `refs-log`, `refs-usn` and their man pages | Optional `efs` (EFS decryption with your own key, needs `dev-libs/openssl`), `lz4`, `zlib` (deflate-compressed qcow2 images) and `zstd` USE flags (default on); no FUSE |
+| `sys-fs/linux-refs-fuse` | Same tarball | `refs-fuse` and its man page | Needs `sys-fs/fuse:3` (libfuse 3.10 or later); optional `efs` (needs `dev-libs/openssl`), `lz4`, `zlib` and `zstd` USE flags (default on) |
 | `sys-fs/linux-refs-kmod` | Same tarball | Kernel module `refs.ko` | Built with `linux-mod-r1`; needs Linux 6.18 or later |
 | `sys-fs/linux-storage-spaces-tools` | [linux-storage-spaces](https://github.com/nvaert1986/linux-storage-spaces) release tag tarball | `sspaces-info`, `sspaces-export`, `sspaces-check`, `sspaces-setup` and their man pages | Reads Microsoft Storage Spaces pools read-only (ReFS on Storage Spaces, linux-refs 1.4); `sspaces-export` serves a virtual disk over nbd (`sys-block/nbd` for `nbd-client`) |
 | `sys-fs/linux-storage-spaces-kmod` | Same tarball | Kernel module `dm-sspaces.ko` | Read-only device-mapper target for `sspaces-setup`; built with `linux-mod-r1`; needs Linux 6.18 or later with device-mapper |
@@ -22,9 +22,9 @@ linux-refs-overlay/
 ├── metadata/layout.conf
 ├── profiles/{repo_name,categories}
 └── sys-fs/
-    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,linux-refs-tools-1.4.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,linux-refs-fuse-1.4.0.ebuild,metadata.xml,Manifest}
-    ├── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,linux-refs-kmod-1.4.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,linux-refs-tools-1.4.0.ebuild,linux-refs-tools-1.5.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,linux-refs-fuse-1.4.0.ebuild,linux-refs-fuse-1.5.0.ebuild,metadata.xml,Manifest}
+    ├── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,linux-refs-kmod-1.4.0.ebuild,linux-refs-kmod-1.5.0.ebuild,metadata.xml,Manifest}
     ├── linux-storage-spaces-tools/{linux-storage-spaces-tools-1.0.0.ebuild,metadata.xml,Manifest}
     └── linux-storage-spaces-kmod/{linux-storage-spaces-kmod-1.0.0.ebuild,metadata.xml,Manifest}
 ```
@@ -66,13 +66,13 @@ Pick only the ones you need. The kernel module needs the configured sources of t
 
 ## Runtime notes
 
-* **Tools:** `refs-info`, `refs-ls`, `refs-cat` and `refs-extract` read a device or image file directly and never
-  write. With the default `lz4` and `zstd` USE flags they also link
-  `liblz4` and `libzstd`, which decompress compressed ReFS data; without a flag, files compressed with that codec
+* **Tools:** `refs-info`, `refs-ls`, `refs-cat`, `refs-extract`, `refs-recover`, `refs-log` and `refs-usn` read a device or image file directly and never
+  write. With the default `lz4`, `zlib` and `zstd` USE flags they also link
+  `liblz4`, `libz` and `libzstd`, which decompress compressed ReFS data and deflate-compressed qcow2 images; without a flag, data compressed with that codec
   cannot be read. The flags also switch the codec off in the build, so an installed library is never picked up
   behind Portage's back.
 * **FUSE:** `refs-fuse` links `libfuse3` (`sys-fs/fuse:3`, upstream wants 3.10 or later) and mounts read-only. It
-  has the same `lz4` and `zstd` USE flags as the tools.
+  has the same `lz4`, `zlib` and `zstd` USE flags as the tools.
 * **Kernel module:** `mount -t refs /dev/DEVICE /mnt` loads `refs.ko` on demand; to load it at every boot,
   `echo refs > /etc/modules-load.d/refs.conf`. With `USE=modules-sign` the module is signed during the build, so
   kernels that enforce module signatures load it.
@@ -107,4 +107,4 @@ done
 Re-check on every bump: the minimum kernel in upstream's `INSTALL.md`, `fs/refs/Kconfig`, the libfuse minimum in
 the Makefile (`pkg-config --atleast-version`), the optional codecs (`LZ4_OK`/`ZSTD_OK` and `REFS_NO_LZ4`/`REFS_NO_ZSTD`
 in `userspace/Makefile`, tied to the `lz4`/`zstd` USE flags), whether `-Werror` is still the only warning option in
-`userspace/Makefile` (the ebuilds remove it with `sed`) and that `make install` still installs exactly the five tools.
+`userspace/Makefile` (the ebuilds remove it with `sed`) and that `make install` still installs exactly the tools of the ebuilds (seven in 1.5; refs-fuse is its own package), and the optional zlib (`ZLIB_OK`/`REFS_NO_ZLIB`, tied to the `zlib` USE flag).

@@ -12,6 +12,8 @@
 		<flag name="efs">Decrypt EFS-encrypted files with the user's own key
 			(a PKCS#12 file given with --pfx or -o pfx=), through
 			<pkg>dev-libs/openssl</pkg></flag>
+		<flag name="zlib">Read deflate-compressed qcow2 images through
+			<pkg>virtual/zlib</pkg></flag>
 	</use>
 	<upstream>
 		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>

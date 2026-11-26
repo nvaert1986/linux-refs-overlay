@@ -6,7 +6,8 @@
 	</maintainer>
 	<longdescription lang="en">
 		Userspace tools of linux-refs for Microsoft ReFS 3.x volumes (Windows Server
-		2019 to 2025, Dev Drives): refs-info, refs-ls, refs-cat and refs-extract,
+		2019 to 2025, Dev Drives): refs-info, refs-ls, refs-cat, refs-extract,
+		refs-recover, refs-log and refs-usn,
 		with their manual pages. They read a device or image file directly and
 		never write. No FUSE and no kernel module needed.
 	</longdescription>
@@ -14,6 +15,8 @@
 		<flag name="efs">Decrypt EFS-encrypted files with the user's own key
 			(a PKCS#12 file given with --pfx or -o pfx=), through
 			<pkg>dev-libs/openssl</pkg></flag>
+		<flag name="zlib">Read deflate-compressed qcow2 images through
+			<pkg>virtual/zlib</pkg></flag>
 	</use>
 	<upstream>
 		<bugs-to>https://github.com/nvaert1986/linux-refs/issues</bugs-to>
