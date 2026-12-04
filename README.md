@@ -25,8 +25,8 @@ linux-refs-overlay/
     ├── linux-refs-tools/{linux-refs-tools-1.0.0.ebuild,linux-refs-tools-1.1.0.ebuild,linux-refs-tools-1.2.0.ebuild,linux-refs-tools-1.3.0.ebuild,linux-refs-tools-1.4.0.ebuild,linux-refs-tools-1.5.0.ebuild,linux-refs-tools-1.5.1.ebuild,linux-refs-tools-1.5.2.ebuild,metadata.xml,Manifest}
     ├── linux-refs-fuse/{linux-refs-fuse-1.0.0.ebuild,linux-refs-fuse-1.1.0.ebuild,linux-refs-fuse-1.2.0.ebuild,linux-refs-fuse-1.3.0.ebuild,linux-refs-fuse-1.4.0.ebuild,linux-refs-fuse-1.5.0.ebuild,linux-refs-fuse-1.5.1.ebuild,linux-refs-fuse-1.5.2.ebuild,metadata.xml,Manifest}
     ├── linux-refs-kmod/{linux-refs-kmod-1.0.0.ebuild,linux-refs-kmod-1.1.0.ebuild,linux-refs-kmod-1.2.0.ebuild,linux-refs-kmod-1.3.0.ebuild,linux-refs-kmod-1.4.0.ebuild,linux-refs-kmod-1.5.0.ebuild,linux-refs-kmod-1.5.1.ebuild,linux-refs-kmod-1.5.2.ebuild,metadata.xml,Manifest}
-    ├── linux-storage-spaces-tools/{linux-storage-spaces-tools-1.0.0.ebuild,linux-storage-spaces-tools-1.0.1.ebuild,metadata.xml,Manifest}
-    └── linux-storage-spaces-kmod/{linux-storage-spaces-kmod-1.0.0.ebuild,linux-storage-spaces-kmod-1.0.1.ebuild,metadata.xml,Manifest}
+    ├── linux-storage-spaces-tools/{linux-storage-spaces-tools-1.0.0.ebuild,linux-storage-spaces-tools-1.0.1.ebuild,linux-storage-spaces-tools-1.0.2.ebuild,metadata.xml,Manifest}
+    └── linux-storage-spaces-kmod/{linux-storage-spaces-kmod-1.0.0.ebuild,linux-storage-spaces-kmod-1.0.1.ebuild,linux-storage-spaces-kmod-1.0.2.ebuild,metadata.xml,Manifest}
 ```
 
 ## Installing the overlay (as root)
